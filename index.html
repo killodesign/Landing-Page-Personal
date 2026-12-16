@@ -1,15 +1,141 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miguel Ángel Martín Rodríguez</title>
+    <title>Miguel Ángel Martín Rodríguez — Portfolio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <section id="hero"></section>
-    <section id="about"></section>
-    <section id="projects"></section>
-    <section id="skills"></section>
-    <section id="contact"></section>
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#hero" class="logo">MAMR<span>.</span></a>
+            <nav class="nav-links">
+                <a href="#about">Sobre mí</a>
+                <a href="#projects">Proyectos</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contacto</a>
+            </nav>
+            <button id="theme-toggle" aria-label="Cambiar tema claro/oscuro" class="theme-btn">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-badge">@killodesign</div>
+                <h1>Miguel Ángel Martín Rodríguez</h1>
+                <p class="tagline">Tecnología, datos e IA para ciudades y destinos inteligentes</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">Ver proyectos</a>
+                    <a href="#contact" class="btn btn-secondary">Contactar</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section about-section">
+            <div class="container">
+                <h2 class="section-title">Sobre mí</h2>
+                <div class="about-card">
+                    <p>Trabajo en la preparación y comunicación de propuestas tecnológicas para ciudades, destinos turísticos y otros sectores. Me interesan la gestión inteligente de datos, la interoperabilidad y la aplicación práctica de la IA. En los proyectos que he desarrollado aquí he trabajado casos de uso, documentación técnica y presentaciones para distintos públicos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <h2 class="section-title">Proyectos destacados</h2>
+                <div class="projects-grid">
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>ConecTarragona</h3>
+                            <div class="project-tags">
+                                <span class="tag">Destinos Inteligentes</span>
+                                <span class="tag">Datos</span>
+                                <span class="tag">Turismo</span>
+                            </div>
+                        </div>
+                        <p>Propuesta de plataforma inteligente para mejorar la gestión turística mediante datos, indicadores y análisis de flujos de visitantes.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>Huelva–IMESAPI</h3>
+                            <div class="project-tags">
+                                <span class="tag">Edificios Inteligentes</span>
+                                <span class="tag">Integración</span>
+                                <span class="tag">IoT</span>
+                            </div>
+                        </div>
+                        <p>Análisis y preparación de una propuesta para integrar sistemas de edificios en una plataforma abierta, modular e interoperable.</p>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-header">
+                            <h3>AgroTech</h3>
+                            <div class="project-tags">
+                                <span class="tag">AgroTech</span>
+                                <span class="tag">Automatización</span>
+                                <span class="tag">IA y Datos</span>
+                            </div>
+                        </div>
+                        <p>Diseño de una propuesta de plataforma SaaS para digitalizar explotaciones agrícolas, automatizar registros y facilitar el cumplimiento normativo.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <h2 class="section-title">Skills & Áreas de Experiencia</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">Ciudades y destinos inteligentes</div>
+                    <div class="skill-item">Plataformas de datos</div>
+                    <div class="skill-item">IA aplicada</div>
+                    <div class="skill-item">Interoperabilidad y espacios de datos</div>
+                    <div class="skill-item">IoT y sensórica</div>
+                    <div class="skill-item">Análisis de casos de uso</div>
+                    <div class="skill-item">Redacción de propuestas técnicas y presentaciones</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section contact-section">
+            <div class="container contact-container">
+                <h2 class="section-title">Contacto</h2>
+                <p>¿Quieres conocer más sobre mis propuestas o colaborar en proyectos tecnológicos y de ciudades inteligentes?</p>
+                <div class="contact-links">
+                    <a href="https://github.com/killodesign" target="_blank" rel="noopener noreferrer" class="btn btn-primary github-link">
+                        GitHub: github.com/killodesign
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Miguel Ángel Martín Rodríguez. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        const themeIcon = toggleBtn.querySelector('.theme-icon');
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                htmlElement.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '☀️';
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '🌙';
+            }
+        });
+    </script>
 </body>
 </html>
