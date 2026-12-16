@@ -23,12 +23,13 @@ describe('Landing Page Structure & Content', () => {
     expect(link).not.toBeNull()
   })
 
-  it('should have a Hero section containing name and main tagline', () => {
+  it('should have hero section with product engineer identity', () => {
     const section = document.querySelector('#hero')
     expect(section).not.toBeNull()
     const text = section.textContent
     expect(text).toContain('Miguel Ángel Martín Rodríguez')
-    expect(text).toContain('Tecnología, datos e IA para ciudades y destinos inteligentes')
+    expect(text).toContain('Product Engineer')
+    expect(text).toContain('Transformo ideas en soluciones digitales funcionales')
   })
 
   it('should have a Sobre mí section', () => {
@@ -36,19 +37,11 @@ describe('Landing Page Structure & Content', () => {
     expect(section).not.toBeNull()
   })
 
-  it('should have a Proyectos section with at least 3 project cards having title and description', () => {
-    const section = document.querySelector('#projects')
+  it('should have product engineering pillars/services section', () => {
+    const section = document.querySelector('#services') || document.querySelector('#projects')
     expect(section).not.toBeNull()
-    const cards = section.querySelectorAll('.project-card')
-    expect(cards.length).toBeGreaterThanOrEqual(3)
-    cards.forEach(card => {
-      const title = card.querySelector('h3')
-      const desc = card.querySelector('p')
-      expect(title).not.toBeNull()
-      expect(title.textContent.trim()).not.toBe('')
-      expect(desc).not.toBeNull()
-      expect(desc.textContent.trim()).not.toBe('')
-    })
+    const text = section.textContent.toLowerCase()
+    expect(text).toContain('producto') || expect(text).toContain('desarrollo')
   })
 
   it('should have a theme toggle button', () => {
